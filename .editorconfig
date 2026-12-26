@@ -1,0 +1,23 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.{yml,yaml,json}]
+indent_size = 2
+
+# The 2019/20 deliverable is a frozen historical record and must not be
+# reformatted: it is tab-indented and carries trailing whitespace and missing
+# final newlines that are part of the archived bytes.
+[{src/**,sql/**,docs/wiki/**,bilder/**}]
+indent_style = tab
+trim_trailing_whitespace = false
+insert_final_newline = false

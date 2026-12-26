@@ -1,0 +1,11 @@
+[[sec:verantwortungsbereiche]]
+= Verantwortungsbereiche
+
+.Verantwortungsbereiche
+|===
+|Verantwortlicher | Verantwortungsbereich
+|mtorun|Datenbankschema (DDL SQL)
+|mitglied3|Hardwarebereitstellung & Instandhaltung
+|alle|UX-Design
+|mitglied2|Merge-Requests
+|===

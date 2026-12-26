@@ -1,0 +1,132 @@
+NOTICE
+
+Component Lending System (Bauteilverwaltung): archived team project of the
+course Systementwurfs-Praktikum (SYP), TH Köln (Technische Hochschule Köln),
+winter semester 2019/20.
+
+This file states the terms of each part of the repository, the code and
+material of third parties the repository holds or relies on, and the edits
+made to the files taken over.
+
+
+1. Terms by path
+
+  src/                          No licence. Made by the student team of three
+  sql/                          of the course in 2019-2020, of whom Mert Torun
+  docs/wiki/                    was one. The documentation under docs/wiki/ is
+  docs/presentations/           built on a template of the course; see part 2.
+  bilder/icons/Warenkorb.png    The images in this group came with the
+  bilder/icons/login.png        project; their origin is not recorded.
+  bilder/icons/logout.png
+  bilder/lab/mitarb_1.jpg
+
+The copyright in all these files lies with those who wrote them. This repository
+gives no licence for them, so the SPDX License List has no identifier for them;
+what the law itself permits stays permitted.
+
+  The marks and photographs     Not covered by any licence of this
+  listed in part 2              repository; see part 2.
+
+  README.md, SECURITY.md,       MIT License, LICENSES/MIT.txt. Written in 2026
+  CONTRIBUTING.md, NOTICE,      for this repository; not part of the project
+  CITATION.cff, .editorconfig,  of 2019/20. Copyright 2026 Mert Torun. The
+  .gitattributes, .gitignore,   licence covers these files and no others.
+  .gitleaks.toml,
+  .markdownlint.jsonc,
+  .github/, .githooks/,
+  docs/render.sh,
+  docs/social_*
+
+Earlier states. The first public states of this repository, from July 2026 on,
+and its release v1.0.0 carried a file LICENSE with the MIT License in the name
+of Mert Torun alone. It gave no right to the work of others, which only those
+who wrote it can license. It stays valid for what he wrote alone.
+
+Names. The other members of the team are not named in the present state of this
+repository, because that is for each of them to decide. A member who wants to
+be named, objects to the publication or wants a part removed can write to
+info@mtorun0x7cd.com.
+
+
+2. Code and material of third parties
+
+The repository holds marks and photographs that belong to others and are kept
+from the project of 2019/20 for historical accuracy:
+
+  bilder/icons/logo.svg         The figurative mark of TH Köln (Technische
+  docs/wiki/logo.svg            Hochschule Köln).
+  bilder/lab/1.jpg              A photograph of TH Köln laboratory and campus
+                                premises.
+  bilder/components/1.png       A vendor product photograph of an STM32
+                                Nucleo board bearing the ST and "ARM mbed
+                                enabled" marks.
+  docs/presentations/           The slides show logos and product photographs of
+                                others, the wordmark of TH Köln among them.
+
+Rights in these remain with their owners; reusing them needs the permission of
+the rights holder.
+
+The documentation under docs/wiki/ is built on the documentation template the
+course provided. docs/wiki/home.asciidoc and the chapters under
+docs/wiki/system/04_benutzer/ are unedited stubs of that template, so they are
+the work of the course and not of the team.
+
+The pages under src/ load Bootstrap 4.3.1 and jQuery 3.3.1 from public
+content delivery networks at run time; neither is part of this repository, and
+each keeps its own licence.
+
+
+3. Edits to the files taken over
+
+The repository was set up in July 2026 from the files of 2019/20. The edits
+made before it was published were found on 23 December 2026 by comparing every
+file with the project's own copy. Beside the ones listed here, the files
+differ from it at most in their line endings:
+
+  bilder/                       The images were regrouped into icons/, lab/
+                                and components/; the sources still address
+                                the original layout (bilder/logo.svg,
+                                bilder/labor/1.jpg). The README describes how
+                                to restore it.
+  docs/presentations/           The title slide of each deck was removed, as was
+                                its closing slide, a still from a television
+                                programme with a line of thanks.
+  docs/wiki/alldocs.asciidoc    The list of the three members was replaced by
+                                the name of Mert Torun alone. It was put back
+                                after the publication; it names him and counts
+                                the other two. The number of the team is left
+                                out, and so is its letter after the name of the
+                                system.
+  docs/wiki/projekt/            All 19 tasks of the schedule and all four areas
+  01_zeitplanung.asciidoc,      of the matrix were given to Mert Torun. After
+  02_verantwortungsbereiche     the publication both were put right: of the
+  .asciidoc                     tasks 5 are his, 7 are those of the two other
+                                members and 7 those of the whole team. The
+                                other two stand as mitglied2 and mitglied3 in
+                                place of their user names.
+  src/config.php                The database connection values are placeholders
+                                (<db-host>, <db-user>, <db-password>).
+  src/kontakt.php               The contact page gives his name, his present
+                                degree and his address in place of two
+                                contacts at the university.
+  sql/bauteilverwaltung.sql     The e-mail address of the seeded administrator
+                                is his. The head names the student team without
+                                its number.
+
+After it was published:
+
+  bilder/icons/login.png,       The metadata of the authoring tool was
+  bilder/icons/logout.png,      removed; the pixels are unchanged.
+  bilder/lab/1.jpg
+  docs/wiki/projekt/            The template text of the test protocol was
+  03_testprotokoll.asciidoc     replaced by a note that no test protocol was
+                                written.
+  docs/wiki/system/             The name of the client at the university was
+  01_anforderungen/             replaced by the word for his part.
+  01_uebersicht.asciidoc
+  docs/wiki/system/             The letter of the team after the name of the
+  01_anforderungen/             system is left out.
+  06_randbedingungen.asciidoc
+  docs/wiki/system/             The interface chapter was converted from
+  02_spezifikation/             Markdown to AsciiDoc, so that the assembled
+  03_schnittstellen.asciidoc    document includes it.
