@@ -44,8 +44,8 @@ who wrote it can license. It stays valid for what he wrote alone.
 
 Names. The other members of the team are not named in the present state of this
 repository, because that is for each of them to decide. A member who wants to
-be named, objects to the publication or wants a part removed can write to
-info@mtorun0x7cd.com.
+be named, objects to the publication or wants a part removed can write to Mert
+Torun; https://mtorun0x7cd.com/contact says how.
 
 
 2. Code and material of third parties
@@ -80,7 +80,7 @@ each keeps its own licence.
 
 The repository was set up in July 2026 from the files of 2019/20. The edits
 made before it was published were found on 23 December 2026 by comparing every
-file with the project's own copy. Beside the ones listed here, the files
+file with the project's own copy. Apart from the edits listed here, the files
 differ from it at most in their line endings:
 
   bilder/                       The images were regrouped into icons/, lab/

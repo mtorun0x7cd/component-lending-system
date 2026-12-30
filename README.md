@@ -29,12 +29,15 @@ The repository carries the project's documentation in AsciiDoc, structured on th
 Each defect below was found by reading the sources as kept in this repository; the application was not run for this archive.
 
 - **The search field does nothing.** 16 of the 19 pages render a search form in the navigation bar; the form has no action and its input has no name, so a search sends nothing the application reads. Full-text search (LF12) is not implemented.
-- **Administrative changes run before the role check.** `admin_ueberpruefen.php`, `admin_moderator_hinzufuegen.php` and `admin_loeschen.php` run their `UPDATE` or `DELETE` on a POST request at the top of the file. The role check comes later in the page and redirects only when a session exists, so a POST request without a session changes the database.
-- **Moderators can do what LF01 reserves to the administrator.** The same check, `$_SESSION["id"] < 3`, gates all three pages, and the moderator group has the ID 3, so a moderator can promote users to moderator and delete any account.
+- **Changes run before the role check.** Seven admin pages write to the database on a POST request at the top of the file: `admin_bau_bearbeiten.php`, `admin_bau_hinzu.php`, `admin_bau_loeschen.php`, `admin_loeschen.php`, `admin_meldebestand.php`, `admin_moderator_hinzufuegen.php` and `admin_ueberpruefen.php`. The role check comes later in the page and redirects only when a session exists, so a POST request without a session changes the database. `warenkorb.php` has the same order: it books the components in the cart before it turns away an account that is not approved yet.
+- **Moderators can do what LF01 reserves to the administrator.** The same check, `$_SESSION["id"] < 3`, gates all seven admin pages, and the moderator group has the ID 3, so a moderator can promote users to moderator and delete any account that has no lending. The database refuses to delete an account with a lending, because the table `ausleihe` refers to it.
 - **Queries are built from request data.** The queries put request data into their text by string interpolation; the sources contain no prepared statement. The login query in `einloggen.php` takes the campus ID from the request before any session exists.
 - **Registration shows the password in clear text.** After a successful registration, `neu_hier.php` prints the new campus ID and the password as entered.
 - **Password reset is a stub.** `passwort_vergessen.php` and `passwort_zurueck_setzen.php` handle a POST request with a `// ToDo` comment only.
 - **A lending never leaves its first status.** `warenkorb.php` writes the status *Offen*, and no other file writes a status or deletes a line item, so the trigger that restores stock on return (`stueckzahl_calc_add_trig`) never fires.
+- **The cart is never emptied.** `warenkorb.php` keeps the selection after the checkout, although LF09 asks for it to be reset, so a second click books the same components again. The stock is checked only when a component enters the cart, so the available stock can fall below zero.
+- **A negative quantity is accepted.** `inventar.php` refuses only a quantity above the available stock; one below zero raises the available stock at the checkout.
+- **Editing a component erases its description.** The form in `admin_bau_bearbeiten.php` puts the present description into a `value` attribute, which a `textarea` ignores. The field is therefore empty, and saving the form overwrites the description.
 
 ## Context
 
@@ -46,7 +49,7 @@ Each defect below was found by reading the sources as kept in this repository; t
 | **Semester** | Winter 2019/20 |
 | **Type** | Team of three |
 
-The project was carried out by a student team of three; Mert Torun, who keeps this archive, was one of them. The other members are not named here, because that is for each of them to decide. A member who wants to be named, objects to the publication or wants a part removed can write to [info@mtorun0x7cd.com](mailto:info@mtorun0x7cd.com). In the schedule and the responsibility matrix under `docs/wiki/projekt/` the other two stand as `mitglied2` and `mitglied3`.
+The project was carried out by a student team of three; Mert Torun, who keeps this archive, was one of them. The other members are not named here, because that is for each of them to decide. A member who wants to be named, objects to the publication or wants a part removed can write to Mert Torun; the [Contact](https://mtorun0x7cd.com/contact) page of his website says how. In the schedule and the responsibility matrix under `docs/wiki/projekt/` the other two stand as `mitglied2` and `mitglied3`.
 
 ## Features
 
@@ -59,11 +62,11 @@ The project was carried out by a student team of three; Mert Torun, who keeps th
 - **Lending lifecycle**: the schema models a status progression *Offen* → *In Bearbeitung* → *Ausgegeben* → *Ueberfaellig* → *Zurueckgegeben* with due dates; the application creates requests in the *Offen* state and computes the return-by date
 - **Responsive UI**: Bootstrap 4.3.1 navigation bar with a mobile-friendly collapsible menu
 
-> The requirements specify further capabilities that are unimplemented in this source. Specified as mandatory: full-text search (LF12), the PDF issue list (LF09), the inventory listing (LF14), and email notification of overdue borrowers (LF13); the navigation bar's search field is rendered on 16 of the 19 pages but is inert. Specified as optional: barcode handling (LF15–LF17), the purchase list (LF11), and cart editing (LF08), so a cart cannot be amended once items have been added. Self-service password reset is scaffolded in the schema and left as a stub. The admin-side issue, return, and overdue transitions shown in the lifecycle diagram below are likewise specified but not wired up: the application writes only the *Offen* status, so the status-advancing flow and the return-time stock-restoring trigger (`stueckzahl_calc_add_trig`) are not exercised.
+> The requirements specify further capabilities that are unimplemented in this source. Specified as mandatory: full-text search (LF12), the PDF issue list (LF09), the inventory listing (LF14), and email notification of overdue borrowers (LF13); the navigation bar's search field is rendered on 16 of the 19 pages but is inert. Specified as optional: barcode handling (LF15–LF17), the purchase list (LF11), booking in several components at once (LF06), the upload of a picture (an option within LF05), and cart editing (LF08), so a cart cannot be amended once items have been added. Also missing are the choice by category (LF07) and the notice to the administrator when a component reaches its reorder threshold (LF09). Self-service password reset is scaffolded in the schema and left as a stub. The admin-side issue, return, and overdue transitions shown in the lifecycle diagram below are likewise specified but not wired up: the application writes only the *Offen* status, so the status-advancing flow and the return-time stock-restoring trigger (`stueckzahl_calc_add_trig`) are not exercised.
 
 ## Architecture
 
-The system follows a three-tier layered architecture. The architecture documentation names one component per layer: **WebUI** (presentation), **AusleihService** (logic), and **AusleihDataAccess** (data access).
+The documentation specifies a three-tier layered architecture with one component per layer: **WebUI** (presentation), **AusleihService** (logic), and **AusleihDataAccess** (data access). The source does not separate these layers: its pages hold markup, logic and queries in the same file, and none of the three names occurs in it.
 
 ```text
 ┌─────────────────────────────────────────────┐
@@ -151,7 +154,7 @@ erDiagram
 
 #### Lending Lifecycle Sequence Diagram
 
-The sequence below combines the status values the schema defines in [`sql/bauteilverwaltung.sql`](sql/bauteilverwaltung.sql) with the behavioural specification in [`02_verhalten.asciidoc`](docs/wiki/system/02_spezifikation/02_verhalten.asciidoc), which names the same states differently; the architecture chapter's runtime view covers only item selection and issue-list output. As noted above, the admin-side issue and return transitions are not implemented in this source.
+The sequence below combines the status values the schema defines in [`sql/bauteilverwaltung.sql`](sql/bauteilverwaltung.sql) with the behavioural specification in [`02_verhalten.asciidoc`](docs/wiki/system/02_spezifikation/02_verhalten.asciidoc), which models other states: `bearbeitung`, `speicherung`, `verworfen`, `ausgeliehen` and `geschlossen`, with none for an overdue lending; the architecture chapter's runtime view covers only item selection and issue-list output. As noted above, the admin-side issue and return transitions are not implemented in this source.
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#EFF6FF', 'primaryBorderColor': '#2563EB', 'lineColor': '#2563EB', 'textColor': '#0F172A' }}}%%
@@ -253,6 +256,16 @@ mysql -u root -p < sql/bauteilverwaltung.sql
 
 This creates the `bauteilverwaltung` database with all tables, triggers, the role seed data, and a default administrator account (`admin` / `admin`). The script begins with `DROP DATABASE IF EXISTS bauteilverwaltung` and discards an existing database of that name.
 
+The application needs a database user of its own. Replace the two placeholders and use the same values in `config.php` below:
+
+```bash
+mysql -u root -p -e "
+  CREATE USER '<db-user>'@'localhost' IDENTIFIED BY '<db-password>';
+  GRANT SELECT, INSERT, UPDATE, DELETE ON bauteilverwaltung.* TO '<db-user>'@'localhost';"
+```
+
+A new installation of MariaDB 10.4 or later has no password for `root`; there, `sudo mysql` takes the place of `mysql -u root -p`.
+
 ### Application Setup
 
 The image assets were regrouped into `icons/`, `lab/` and `components/` when this archive was published, while the sources still address the original layout (`bilder/logo.svg`, `bilder/labor/1.jpg`). The copy step below restores the layout the sources expect; a verbatim copy of the tree leaves every image in the deployed UI broken.
@@ -282,12 +295,12 @@ The image assets were regrouped into `icons/`, `lab/` and `components/` when thi
 ```bash
 sudo apt update && sudo apt install apache2 php php-mysqli mariadb-server -y
 sudo systemctl enable apache2 mariadb
-mysql -u root -p < sql/bauteilverwaltung.sql
+sudo mysql < sql/bauteilverwaltung.sql
 sudo mkdir -p /var/www/html/bilder
 sudo cp src/*.php /var/www/html/
 sudo cp bilder/icons/* /var/www/html/bilder/
 sudo cp -r bilder/lab /var/www/html/bilder/labor
-# then set the connection constants in /var/www/html/config.php
+# then create the database user and set the connection constants in /var/www/html/config.php, as above
 ```
 
 ### Default Credentials
@@ -334,12 +347,6 @@ The sources under `src/` and `sql/` and the project documentation under `docs/wi
 
 ## Contact
 
-**Mert Torun, M.Sc.**: Verification of Safety-Critical Systems · Information Security  
-mtorun0x7cd
+**Mert Torun, M.Sc.**: Verification of Safety-Critical Systems · Information Security
 
-- **Website**: [mtorun0x7cd.com](https://mtorun0x7cd.com)
-- **Email**: [info@mtorun0x7cd.com](mailto:info@mtorun0x7cd.com)
-- **ORCID**: [orcid.org/0009-0003-7932-9043](https://orcid.org/0009-0003-7932-9043)
-- **LinkedIn**: [linkedin.com/in/mtorun0x7cd](https://www.linkedin.com/in/mtorun0x7cd)
-- **GitHub**: [github.com/mtorun0x7cd](https://github.com/mtorun0x7cd)
-- **Instagram**: [instagram.com/iammtorun0x7cd](https://www.instagram.com/iammtorun0x7cd)
+The [Contact](https://mtorun0x7cd.com/contact) page of my website says how to reach me.
